@@ -1,4 +1,5 @@
 import AddTask from "./components/AddTask";
+import CompletedTask from "./components/CompletedTask";
 import CurrentTasks from "./components/CurrentTasks";
 const App = () => {
   return (
@@ -12,6 +13,8 @@ const App = () => {
         {/* Add form task */}
         <AddTask />
       </div>
+
+      <CompletedTask />
     </div>
   )
 }
