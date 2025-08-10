@@ -1,6 +1,8 @@
-
+import { useState , useEffect } from "react";
 
 const CompletedTask = () => {
+
+
   return (
     <div className="completed-tasks">
         <h2>Comppleted task</h2>

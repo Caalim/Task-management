@@ -1,6 +1,22 @@
 import {FaEdit , FaTrash} from 'react-icons/fa'
-
+import { useState,useEffect } from "react";
+import moment from "moment";
 const CurrentTasks = () => {
+    const [tasks , setTasks] = useState([]);
+    useEffect( () =>{
+        const taskFetch = async() => {
+            try {
+                const res = await fetch("http://localhost:4000/tasks");
+                const data = await res.json();
+                setTasks(data)
+            } catch (error) {
+                console.log(error.message)
+            }
+        }
+
+        taskFetch()
+    },[])
+
   return (
     <div className="tasks-column">
           <h2>Current Tasks</h2>
@@ -17,19 +33,22 @@ const CurrentTasks = () => {
             </thead>
 
             <tbody>
-              <tr>
+              {tasks && tasks.filter( (task) => task.status!== "completed").map( (task) => (
+                <tr>
                 <td>
                   <input type="checkbox" />
                 </td>
-                <td>degisn login page</td>
-                <td>3/4/2025</td>
-                <td>7/4/2025</td>
-                <td className="priority-high">height</td>
+                <td>{task.title}</td>
+                <td>{moment(task.createdAt).format("DD-MM-YYYY")}</td>
+                <td>{moment(task.dueDate).format("DD-MM-YYYY")}</td>
+                <td className={task.priority === "High"? "priority-high" : task.priority=== "Medium"? "priority-medium" : "priority-low "}>{task.priority} </td>
                 <td>
                   <button className="btn-edit"><FaEdit /></button>
                   <button className="btn-delete"> <FaTrash/> </button>
                 </td>
               </tr>
+              ) )}
+              
             </tbody>
           </table>
         </div>
