@@ -34,7 +34,7 @@ const CurrentTasks = () => {
 
             <tbody>
               {tasks && tasks.filter( (task) => task.status!== "completed").map( (task) => (
-                <tr>
+                <tr key={task.id}>
                 <td>
                   <input type="checkbox" />
                 </td>
