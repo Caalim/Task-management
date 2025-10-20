@@ -1,8 +1,8 @@
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 
 // get data from api
-export const fetchTasks = createAsyncThunk("task/fechTasks", async () => {
-  const res = await fetch("http://localhost:4000/tasks");
+export const fetchTasks = createAsyncThunk("task/fetchTasks", async () => {
+  const res = await fetch("http://localhost:5000/api/tasks/");
   return res.json();
 });
 

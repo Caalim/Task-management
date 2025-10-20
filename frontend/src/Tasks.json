@@ -5,7 +5,7 @@
       "priority": "High",
       "createdAt": "2025-08-26T04:27:31.804Z",
       "dueDate": "2025-03-29",
-      "completedAt": "",
+      "completedAt": "2025-10-19T14:23:42.003Z",
       "status": "Pending",
       "id": "1"
     },
@@ -14,8 +14,8 @@
       "priority": "High",
       "createdAt": "2025-08-26T04:24:13.952Z",
       "dueDate": "2025-08-12",
-      "completedAt": "",
-      "status": "Pending",
+      "completedAt": "2025-10-19T14:23:56.936Z",
+      "status": "Completed",
       "id": "2"
     },
     {
@@ -80,6 +80,15 @@
       "completedAt": "2025-09-01T04:17:01.768Z",
       "status": "Completed",
       "id": "9492"
+    },
+    {
+      "id": "6479",
+      "title": "building backend",
+      "priority": "High",
+      "createdAt": "2025-10-19T14:23:30.782Z",
+      "dueDate": "2025-10-19",
+      "completedAt": "",
+      "status": "Pending"
     }
   ]
 }
